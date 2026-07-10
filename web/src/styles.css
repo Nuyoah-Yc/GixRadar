@@ -1,0 +1,46 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0e0e0e;
+  color: #fff;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* 等待页 */
+.eac-screen-content {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.eac-title b { font-size: 30px; letter-spacing: 1px; }
+.eac-desc { margin-top: 12px; font-size: 18px; opacity: 0.9; }
+.eac-sm { margin-top: 4px; font-size: 13px; opacity: 0.5; }
+
+/* 顶部 HUD */
+.gui {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  z-index: 10;
+}
+.spectated { text-align: center; min-width: 40px; }
+.spectated .lable { font-size: 11px; opacity: 0.6; }
+.spectated .value { font-size: 18px; font-weight: bold; }
+
+.update { position: fixed; top: 8px; right: 8px; z-index: 10; }
+
+.fps {
+  position: fixed;
+  bottom: 8px;
+  left: 8px;
+  z-index: 10;
+  font-size: 12px;
+  opacity: 0.6;
+}

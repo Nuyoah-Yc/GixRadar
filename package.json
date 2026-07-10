@@ -1,0 +1,15 @@
+{
+  "name": "gixradar",
+  "private": true,
+  "version": "2.1.0",
+  "description": "GixRadar —— PUBG 网页雷达。server=后端+中继/录制/回放工具;web=React 前端。",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix web install && npm --prefix web run build",
+    "build": "npm --prefix web run build",
+    "server": "npm --prefix server run serve",
+    "mock": "npm --prefix server run mock",
+    "relay": "npm --prefix server run relay",
+    "web:dev": "npm --prefix web run dev"
+  }
+}

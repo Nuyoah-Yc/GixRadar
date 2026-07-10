@@ -1,0 +1,23 @@
+{
+  "name": "gixradar-service",
+  "version": "2.1.0",
+  "private": true,
+  "description": "共享雷达服务端 (GixRadar) — PUBG 网页雷达的 WebSocket 中继 + 静态资源服务器。",
+  "main": "service/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node service/index.js",
+    "serve": "node service/index.js port=8888 pin=8888 log=false",
+    "mock": "node mock-host.js host=127.0.0.1 port=8888 pin=8888 map=Baltic_Main players=16 hz=20",
+    "mock:relay": "node mock-host.js host=127.0.0.1 port=9999 pin=8888 map=Baltic_Main players=16 hz=20",
+    "relay": "node relay-server.js listen=9999 backend=127.0.0.1:8888 out=recordings"
+  },
+  "dependencies": {
+    "express": "4.19.2",
+    "gixradar": "file:..",
+    "pako": "2.1.0",
+    "ws": "8.18.0"
+  }
+}
