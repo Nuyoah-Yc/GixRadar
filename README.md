@@ -59,6 +59,17 @@ npm run web:dev               # Vite 开发服务器 :5174(热更新)
 ```
 > 生产模式(`npm run build` 后由后端 serve)无需填地址:前端默认连当前 host:port,正好是后端。
 
+## 资源更新(新物品 / 新地图)
+物品与地图资源可从官方仓库 [pubg/api-assets](https://github.com/pubg/api-assets) 获取
+(物品键格式与 `server/src/common/itemId.json` 一致;地图大图在 `Assets/Maps`)。
+```bash
+# 图标等资源放进 web/public/static/media 后,重建资源清单(npm run build 前也会自动执行)
+npm --prefix web run gen:media
+# 地图大图切成 N×N 切片(N 按 mapConfig 尺寸自动推断),并自动重建清单
+npm --prefix web run slice:map -- img=<大图路径> key=<地图键,如 Baltic_Main>
+```
+新地图还需在 `web/src/mapConfig.js` 的 `PUBG_MAP_SIZE` 与 `server/mock-host.js` 的 `MAP_DIM` 补上尺寸。
+
 ## 数据端已知限制(实测两局真实对局后总结)
 - 真实读内存端**不上报地面物资**(物资层多为空);载具、空投正常。
 - 血量字段是“存活标志”(100/0),非真实 HP。

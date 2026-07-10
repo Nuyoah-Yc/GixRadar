@@ -9,8 +9,11 @@
   },
   "scripts": {
     "dev": "vite",
+    "gen:media": "node scripts/gen-media-manifest.mjs",
+    "prebuild": "node scripts/gen-media-manifest.mjs",
     "build": "vite build",
-    "preview": "vite preview --port 4173 --host"
+    "preview": "vite preview --port 4173 --host",
+    "slice:map": "node scripts/slice-map.mjs"
   },
   "dependencies": {
     "@ant-design/icons": "^5.4.0",
@@ -26,6 +29,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",
+    "sharp": "^0.35.3",
     "vite": "^5.4.11"
   }
 }
